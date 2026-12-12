@@ -6,10 +6,10 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 | Agent | Model | Purpose |
 | --- | --- | --- |
-| [orchestrator](agents/orchestrator.md) | `openai/gpt-6.3-astra#medium` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
+| [Orchestrator](agents/Orchestrator.md) | `openai/gpt-6.3-astra#medium` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
 | [design](agents/design.md) | `openai/gpt-6.3-astra#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
 | [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
-| [audit](agents/audit.md) | `openai/gpt-6.3-astra#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, cuts. Read-only. |
+| [audit](agents/audit.md) | `openai/gpt-6.3-astra#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, structure, cuts. Read-only. |
 | [chores](agents/chores.md) | `openai/gpt-6.1-terra#medium` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
 | [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reads pages, reports findings with links. Changes no files. |
 | [writer](agents/writer.md) | `claude-agent/opus#low` | Writes or rewrites texts so they read human, or lists the AI writing tics in a text. |
@@ -28,9 +28,9 @@ runs Opus at low: prose quality needs the larger model, not long reasoning.
 
 ## Use
 
-Pick `orchestrator` as the session's agent and ask for the whole task. It sends each part to the worker whose
-description fits, and does a part itself when none fits. The workers are subagents only, so the agent picker shows just
-`orchestrator`.
+Pick `Orchestrator` as the session's agent and ask for the whole task. It sends each part to the worker whose
+description fits, and does a part itself when none fits or when it is too small to brief (a one-line edit, the commit).
+The workers are subagents only, so the agent picker shows just `Orchestrator`.
 
 ## Install
 
