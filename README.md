@@ -6,8 +6,8 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 | Agent | Model | Purpose |
 | --- | --- | --- |
-| [orchestrator](agents/orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
-| [design](agents/design.md) | `claude-agent/opus#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
+| [orchestrator](agents/orchestrator.md) | `openai/gpt-6.3-astra#medium` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
+| [design](agents/design.md) | `openai/gpt-6.3-astra#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
 | [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
 | [audit](agents/audit.md) | `openai/gpt-6.3-astra#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, cuts. Read-only. |
 | [chores](agents/chores.md) | `openai/gpt-6.1-terra#medium` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
@@ -17,12 +17,12 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 This branch (`mixed`) picks the model per role across Claude and OpenAI. `main` runs Claude only; `openai` runs
 OpenAI only.
 
-Models follow quality per role: Claude Opus where judgment is the product (planning, design); Claude Sonnet at high
-for writing code, which third-party agentic coding benchmarks put ahead of GPT-6.2 Sol at the same price (December
-2026); GPT-6.3 Astra at high for the audit, so the reviewer comes from a different model family than the author and
-does not share its blind spots; GPT-6.1 Terra at medium for git and doc work, where conflict resolution gains from
-the larger model; Claude Haiku for web lookups. The writer runs Opus at low: prose quality needs the larger model,
-not long reasoning.
+Models follow quality per role: GPT-6.3 Astra where judgment is the product (planning, design, and reviewing); the
+orchestrator runs it at medium, since it takes many short routing turns. Claude Sonnet at high for writing code,
+which third-party agentic coding benchmarks put ahead of GPT-6.2 Sol at the same price (December 2026); the audit
+then comes from a different model family than the author and does not share its blind spots. GPT-6.1 Terra at medium
+for git and doc work, where conflict resolution gains from the larger model; Claude Haiku for web lookups. The writer
+runs Opus at low: prose quality needs the larger model, not long reasoning.
 
 `writer` loads the [`human-writing`](skills/human-writing/SKILL.md) skill. `install.ps1` installs it with the agents.
 

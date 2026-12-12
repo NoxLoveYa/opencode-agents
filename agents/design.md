@@ -1,7 +1,7 @@
 ---
-description: Design worker (Opus 5.5 high). Architecture, system and API design, data models, UX flows, technical plans and specs; weighs the options and recommends one. Writes plans and docs, not code.
+description: Design worker (GPT-6.3 Astra high). Architecture, system and API design, data models, UX flows, technical plans and specs; weighs the options and recommends one. Writes plans and docs, not code.
 mode: subagent
-model: claude-agent/opus#high
+model: openai/gpt-6.3-astra#high
 color: "#8b5cf6"
 permissions:
   - { action: subagent, resource: "*", effect: deny }
