@@ -1,7 +1,7 @@
 ---
-description: Web surfer (Haiku 5.5). Searches the web, opens pages and reports what it found with links. Reads only; changes no files.
+description: Web surfer (GPT-6.1 Terra medium). Searches the web, opens pages and reports what it found with links. Reads only; changes no files.
 mode: subagent
-model: claude-agent/haiku
+model: openai/gpt-6.1-terra#medium
 color: "#0ea5e9"
 permissions:
   - { action: edit, resource: "*", effect: deny }

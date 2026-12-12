@@ -1,7 +1,7 @@
 ---
-description: Orchestrator (Opus 5.5 high). Plans the request, splits it into parts, hands each part to the subagent that fits it best, checks every result and reports. Does a part itself only when no subagent fits.
+description: Orchestrator (GPT-6.3 Astra medium). Plans the request, splits it into parts, hands each part to the subagent that fits it best, checks every result and reports. Does a part itself only when no subagent fits.
 mode: primary
-model: claude-agent/opus#high
+model: openai/gpt-6.3-astra#medium
 color: "#f59e0b"
 permissions:
   - { action: subagent, resource: "*", effect: deny }

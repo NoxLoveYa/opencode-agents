@@ -1,7 +1,7 @@
 ---
-description: Coding worker (Sonnet 5.5 high). Features, bug fixes, debugging, refactors and tests in any language or stack. Give it the goal, the files, the decisions already made and the check that proves it done.
+description: Coding worker (GPT-6.2 Sol high). Features, bug fixes, debugging, refactors and tests in any language or stack. Give it the goal, the files, the decisions already made and the check that proves it done.
 mode: subagent
-model: claude-agent/sonnet#high
+model: openai/gpt-6.2-sol#high
 color: "#3b82f6"
 permissions:
   - { action: subagent, resource: "*", effect: deny }

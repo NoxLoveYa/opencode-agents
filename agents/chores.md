@@ -1,7 +1,7 @@
 ---
-description: Chores worker (Haiku 5.5). Commits, pushes, pulls, merges and rebases, resolves mechanical conflicts, rewrites and tidies docs (README, changelog, comments). Give it the repo and what to do; it stops and asks on anything that needs a design decision.
+description: Chores worker (GPT-6.1 Terra medium). Commits, pushes, pulls, merges and rebases, resolves mechanical conflicts, rewrites and tidies docs (README, changelog, comments). Give it the repo and what to do; it stops and asks on anything that needs a design decision.
 mode: subagent
-model: claude-agent/haiku
+model: openai/gpt-6.1-terra#medium
 color: "#a3e635"
 permissions:
   - { action: subagent, resource: "*", effect: deny }

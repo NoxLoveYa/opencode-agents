@@ -6,18 +6,20 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 | Agent | Model | Purpose |
 | --- | --- | --- |
-| [orchestrator](agents/orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
-| [design](agents/design.md) | `claude-agent/opus#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
-| [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
-| [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, cuts. Read-only. |
-| [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
-| [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reads pages, reports findings with links. Changes no files. |
-| [writer](agents/writer.md) | `claude-agent/opus#low` | Writes or rewrites texts so they read human, or lists the AI writing tics in a text. |
+| [orchestrator](agents/orchestrator.md) | `openai/gpt-6.3-astra#medium` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
+| [design](agents/design.md) | `openai/gpt-6.3-astra#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
+| [dev](agents/dev.md) | `openai/gpt-6.2-sol#high` | Features, bug fixes, debugging, refactors, tests. |
+| [audit](agents/audit.md) | `openai/gpt-6.3-astra#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, cuts. Read-only. |
+| [chores](agents/chores.md) | `openai/gpt-6.1-terra#medium` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
+| [web](agents/web.md) | `openai/gpt-6.1-terra#medium` | Searches the web, reads pages, reports findings with links. Changes no files. |
+| [writer](agents/writer.md) | `openai/gpt-6.1-terra#medium` | Writes or rewrites texts so they read human, or lists the AI writing tics in a text. |
 
-Models follow cost per task times quality: Opus where judgment is the product (planning, design, and reviewing, since
-a missed bug costs more than the extra tokens); Sonnet at high for the token-heavy work of writing code; Haiku for
-mechanical git and doc work and for web lookups. The writer runs Opus at low: prose quality needs the larger model,
-not long reasoning.
+This branch (`openai`) runs every agent on OpenAI models. `main` runs Claude only; `mixed` uses both providers.
+
+Models follow cost per task times quality: GPT-6.3 Astra where judgment is the product (planning, design, and
+reviewing, since a missed bug costs more than the extra tokens); GPT-6.2 Sol at high for the token-heavy work of
+writing code; GPT-6.1 Terra at medium for git and doc work, web lookups and prose. The orchestrator runs Astra at
+medium: it takes many short routing turns, and OpenAI advises starting Astra low and raising the effort.
 
 `writer` loads the [`human-writing`](skills/human-writing/SKILL.md) skill. `install.ps1` installs it with the agents.
 
@@ -38,7 +40,8 @@ Copy the agent files and the skills they use into your global OpenCode folder:
 Or by hand: copy `agents/*.md` to `~/.config/opencode/agents/` and each folder in `skills/` to
 `~/.config/opencode/skills/`. OpenCode picks them up without a restart.
 
-Models use the `claude-agent` provider. Edit the `model:` line in each file if you use another provider.
+Models use the `openai` provider: connect it in OpenCode first. If your plan lacks GPT-6.3 Astra, use
+`openai/gpt-6.2-astra`. Edit the `model:` line in each file if you use another provider.
 
 ## Add an agent
 
