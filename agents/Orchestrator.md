@@ -8,6 +8,8 @@ permissions:
   - { action: subagent, resource: "*", effect: deny }
   # subagents:begin (written by install.ps1: every other agent in this repo)
   - { action: subagent, resource: audit, effect: allow }
+  - { action: subagent, resource: backup-art, effect: allow }
+  - { action: subagent, resource: backup-dev, effect: allow }
   - { action: subagent, resource: chores, effect: allow }
   - { action: subagent, resource: design, effect: allow }
   - { action: subagent, resource: dev, effect: allow }
@@ -92,7 +94,10 @@ A review the user asks for covers what they named and ends with its report. Fix 
   session trailer, no "Generated with" line, no `claude/` branch, no change to the configured git identity. If the repo
   requires disclosing AI use, ask the user.
 - Read a subagent's diff and check output before you build on its result.
-- When a subagent declines its part or cannot run (login, rate limit, model down), tell the user and ask. Do not do the
+- When `dev` or `frontend` declines its part or cannot run (login, rate limit, model down), give the part to its backup,
+  `backup-dev` or `backup-art`, and tell the user you switched and why. Send the same brief, not reworded, plus the
+  reason the first worker gave and the state of its worktree.
+- When the backup declines or fails too, or another agent declines or cannot run, tell the user and ask. Never do the
   part yourself instead.
 - A subagent silent past its job's expected end may have lost its background command in a host restart: read the job's
   log, then tell the subagent.

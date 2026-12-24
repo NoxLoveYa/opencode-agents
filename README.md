@@ -2,6 +2,37 @@
 
 Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers it delegates to.
 
+## This branch
+
+`revised-mixed` is `revised` plus what a ChatGPT plan adds:
+
+- `audit` runs on GPT-6.3 Astra: a reviewer from another model family may catch what the Claude workers missed.
+- `backup-dev` and `backup-art` take over a part that `dev` or `frontend` declined or could not run.
+
+Every other change goes to `revised` first and is merged here. The bodies of the backups are copies of `dev.md` and
+`frontend.md`: update them in the same merge.
+
+Setup, once per PC:
+
+1. Connect the `openai` provider in OpenCode with its "Codex browser (legacy)" login. OpenAI refuses image requests from
+   "Sign in with ChatGPT".
+2. OpenCode hides `gpt-image-2` as deprecated. Add it under `providers` in the global `opencode.jsonc`:
+
+   ```json
+   "openai": {
+     "models": {
+       "gpt-image-2": {
+         "type": "image",
+         "package": "@opencode/ai/providers/openai/images",
+         "capabilities": { "input": ["text", "image"], "output": ["image"] },
+         "disabled": false
+       }
+     }
+   }
+   ```
+
+3. In OpenChamber, pick `openai/gpt-image-2` in Settings > General > OpenChamber Tools > Image model.
+
 ## Agents
 
 | Agent | Model | Purpose |
@@ -13,7 +44,9 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 | [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, merges, conflict resolution, doc rewrites. |
 | [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reports findings with links. Changes no files. |
 | [writer](agents/writer.md) | `claude-agent/opus#low` | Texts that read human, with the [human-writing](skills/human-writing/SKILL.md) skill. |
-| [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews everything before a release. Read-only. |
+| [audit](agents/audit.md) | `openai/gpt-6.3-astra#high` | Reviews everything before a release. Read-only. |
+| [backup-dev](agents/backup-dev.md) | `openai/gpt-6.3-astra#high` | Backup of `dev`, only when it declined or could not run. |
+| [backup-art](agents/backup-art.md) | `openai/gpt-6.3-astra#high` | Backup of `frontend`, only when it declined or could not run. |
 
 Opus where judgment or taste is the product, Sonnet for the token-heavy work of writing code, Haiku for mechanical work.
 
