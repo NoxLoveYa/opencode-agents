@@ -1,7 +1,7 @@
 ---
-description: Review and audit worker (GPT-6.3 Astra high). Reviews a diff, branch, pull request or whole repo before a release, or when the user asks, for bugs, security holes, performance, missing tests, code structure and code to delete; ranked findings with file and line. Changes nothing.
+description: Review and audit worker (GPT-6.2 Sol high). Reviews a diff, branch, pull request or whole repo before a release, or when the user asks, for bugs, security holes, performance, missing tests, code structure and code to delete; ranked findings with file and line. Changes nothing.
 mode: subagent
-model: openai/gpt-6.3-astra#high
+model: openai/gpt-6.2-sol#high
 color: "#ef4444"
 permissions:
   - { action: subagent, resource: "*", effect: deny }

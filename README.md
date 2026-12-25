@@ -6,7 +6,7 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 `revised-mixed` is `revised` plus what a ChatGPT plan adds:
 
-- `audit` runs on GPT-6.3 Astra: a reviewer from another model family may catch what the Claude workers missed.
+- `audit` runs on GPT-6.2 Sol: a reviewer from another model family may catch what the Claude workers missed.
 - `backup-dev` and `backup-art` take over a part that `dev` or `frontend` declined or could not run.
 
 Every other change goes to `revised` first and is merged here. The bodies of the backups are copies of `dev.md` and
@@ -44,8 +44,8 @@ Setup, once per PC:
 | [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, merges, conflict resolution, doc rewrites. |
 | [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reports findings with links. Changes no files. |
 | [writer](agents/writer.md) | `claude-agent/opus#low` | Texts that read human, with the [human-writing](skills/human-writing/SKILL.md) skill. |
-| [audit](agents/audit.md) | `openai/gpt-6.3-astra#high` | Reviews everything before a release. Read-only. |
-| [backup-dev](agents/backup-dev.md) | `openai/gpt-6.3-astra#high` | Backup of `dev`, only when it declined or could not run. |
+| [audit](agents/audit.md) | `openai/gpt-6.2-sol#high` | Reviews everything before a release. Read-only. |
+| [backup-dev](agents/backup-dev.md) | `openai/gpt-6.2-sol#high` | Backup of `dev`, only when it declined or could not run. |
 | [backup-art](agents/backup-art.md) | `openai/gpt-6.3-astra#high` | Backup of `frontend`, only when it declined or could not run. |
 
 Opus where judgment or taste is the product, Sonnet for the token-heavy work of writing code, Haiku for mechanical work.

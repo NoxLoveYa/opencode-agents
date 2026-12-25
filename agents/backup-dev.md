@@ -1,7 +1,7 @@
 ---
-description: Backup of `dev` (GPT-6.3 Astra high). Use it only for a part that `dev` declined or could not run, never as a cheaper, faster or parallel alternative. Give it the same brief, the reason `dev` gave and the state of its worktree.
+description: Backup of `dev` (GPT-6.2 Sol high). Use it only for a part that `dev` declined or could not run, never as a cheaper, faster or parallel alternative. Give it the same brief, the reason `dev` gave and the state of its worktree.
 mode: subagent
-model: openai/gpt-6.3-astra#high
+model: openai/gpt-6.2-sol#high
 color: "#14b8a6"
 permissions:
   - { action: subagent, resource: "*", effect: deny }
