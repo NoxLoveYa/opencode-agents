@@ -4,12 +4,12 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 ## This branch
 
-`revised-mixed` is `revised` plus what a ChatGPT plan adds:
+`mixed` is `main` plus what a ChatGPT plan adds:
 
 - `audit` runs on GPT-6.2 Sol: a reviewer from another model family may catch what the Claude workers missed.
 - `backup-dev` and `backup-art` take over a part that `dev` or `frontend` declined or could not run.
 
-Every other change goes to `revised` first and is merged here. The bodies of the backups are copies of `dev.md` and
+Every other change goes to `main` first and is merged here. The bodies of the backups are copies of `dev.md` and
 `frontend.md`: update them in the same merge.
 
 Setup, once per PC:
@@ -62,7 +62,8 @@ Pick `Orchestrator` as the session's agent and ask for the whole task.
 
 In OpenChamber, the agents can also make the images a task needs, with the image model you chose in its settings.
 
-Tests are written only where a break would be costly or go unnoticed. The rules are in [dev](agents/dev.md).
+Tests are written only where a break would be costly or go unnoticed. The rules are in [dev](agents/dev.md);
+when tests run, and how often, is in the [Orchestrator](agents/Orchestrator.md).
 
 ## Install
 
@@ -71,7 +72,8 @@ Tests are written only where a break would be costly or go unnoticed. The rules 
 ```
 
 It copies `agents/*.md` and `skills/*` to `~/.config/opencode/`. An agent that was removed or renamed here stays there
-until you delete it. The agents rely on the global `~/.config/opencode/AGENTS.md` for how tests and builds are run.
+until you delete it. The agents need no global `AGENTS.md`: use yours for what is
+specific to your machine, such as where builds run.
 
 ## Add an agent
 
